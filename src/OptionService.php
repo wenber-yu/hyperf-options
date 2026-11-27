@@ -33,7 +33,7 @@ class OptionService
         $option = Option::query()->where('key', $key)->first(['value']);
 
         if ($option === null && $default === null) {
-            new OptionsException('options key not found');
+            throw new OptionsException('options key not found');
         }
 
         return $option->value ?? $default;

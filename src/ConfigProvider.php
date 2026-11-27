@@ -30,10 +30,12 @@ class ConfigProvider
                 ],
             ],
             'publish'     => [
-                'id'          => 'database',
-                'description' => 'the database migration for hyperf-options',
-                'source'      => __DIR__ . '/../migrations/create_options_table.php',
-                'destination' => BASE_PATH . "/migrations/{$timestamp}_create_options_table.php",
+                [
+                    'id'          => 'database',
+                    'description' => 'the database migration for hyperf-options',
+                    'source'      => __DIR__ . '/../migrations/create_options_table.php',
+                    'destination' => BASE_PATH . "/migrations/{$timestamp}_create_options_table.php",
+                ],
             ],
         ];
     }

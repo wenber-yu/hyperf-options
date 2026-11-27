@@ -9,7 +9,7 @@ declare(strict_types=1);
  * @author  wenber.yu@creative-life.club
  * @license  https://github.com/hyperf/hyperf/blob/master/LICENSE
  */
-use Hyperf\Utils\ApplicationContext;
+use Hyperf\Context\ApplicationContext;
 use WilburYu\HyperfOptions\OptionService;
 
 if (! function_exists('options')) {
