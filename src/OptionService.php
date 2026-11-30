@@ -21,15 +21,15 @@ class OptionService
 {
     public function exists(string $key): bool
     {
-        return (bool) $this->get($key);
+        return Option::query()->where('key', $key)->exists();
     }
 
     /**
      * @Cacheable(prefix="option", value="#{key}")
      */
-    public function get(string $key, ?string $default = null): ?string
+    public function get(string $key, mixed $default = null): mixed
     {
-        /** @var Option $option */
+        /** @var null|Option $option */
         $option = Option::query()->where('key', $key)->first(['value']);
 
         if ($option === null && $default === null) {
@@ -39,14 +39,21 @@ class OptionService
         return $option->value ?? $default;
     }
 
-    public function set(string $key, ?string $value = null, ?string $description = null): ?string
+    public function set(array|string $key, mixed $value = null, ?string $description = null): mixed
     {
-        $result = Option::query()->updateOrCreate(
-            ['key' => $key],
-            ['value' => $value, 'description' => $description]
-        );
+        $items = is_array($key) ? $key : [$key => $value];
 
-        return $result ? $value : null;
+        $results = [];
+        foreach ($items as $itemKey => $itemValue) {
+            $result = Option::query()->updateOrCreate(
+                ['key' => $itemKey],
+                ['value' => $itemValue, 'description' => $description]
+            );
+
+            $results[$itemKey] = $result ? $itemValue : null;
+        }
+
+        return is_array($key) ? $results : $results[$key];
     }
 
     /**
@@ -75,7 +82,7 @@ class OptionService
     /**
      * @CachePut(prefix="option", value="#{key}")
      */
-    public function putCache(string $key, ?string $value = null): ?string
+    public function putCache(string $key, mixed $value = null): mixed
     {
         return $value;
     }

@@ -23,8 +23,8 @@ class CreateOptionsTable extends Migration
         Schema::create('options', function (Blueprint $table) {
             $table->bigIncrements('id');
             $table->string('key', 60)->unique();
-            $table->string('value');
-            $table->string('description');
+            $table->json('value')->nullable();
+            $table->string('description')->nullable();
             $table->timestamps();
         });
     }

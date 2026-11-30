@@ -16,9 +16,9 @@ use Hyperf\DbConnection\Model\Model;
 /**
  * Class Option.
  *
- * @property string $value
+ * @property mixed $value
  * @property string $key
- * @property string $description
+ * @property null|string $description
  */
 class Option extends Model
 {
@@ -28,5 +28,9 @@ class Option extends Model
         'key',
         'value',
         'description',
+    ];
+
+    protected array $casts = [
+        'value' => 'json',
     ];
 }
